@@ -1,0 +1,24 @@
+{
+  "plan_id": "20260130_231444",
+  "status": "success",
+  "success_rate": 100.0,
+  "total_duration": 25.615356,
+  "results": [
+    {
+      "product_name": "Протеин сывороточный концентрат",
+      "success": true,
+      "quantity_requested": 1,
+      "quantity_added": 1,
+      "duration": 4.668089151382446,
+      "error": null
+    },
+    {
+      "product_name": "Авокадо",
+      "success": true,
+      "quantity_requested": 1,
+      "quantity_added": 1,
+      "duration": 4.681875944137573,
+      "error": null
+    }
+  ]
+}

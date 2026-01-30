@@ -1,0 +1,24 @@
+{
+  "plan_id": "20260130_231038",
+  "status": "partial",
+  "success_rate": 50.0,
+  "total_duration": 73.757198,
+  "results": [
+    {
+      "product_name": "Гречка ядрица",
+      "success": true,
+      "quantity_requested": 1,
+      "quantity_added": 1,
+      "duration": 4.775973796844482,
+      "error": null
+    },
+    {
+      "product_name": "Яйца куриные С1",
+      "success": false,
+      "quantity_requested": 1,
+      "quantity_added": 0,
+      "duration": 38.55168056488037,
+      "error": "Could not add to cart"
+    }
+  ]
+}

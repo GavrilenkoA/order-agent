@@ -1,0 +1,512 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-01-30",
+  "products": [
+    {
+      "id": "blueberries_frozen_001",
+      "name": "Черника замороженная Зелёная Линия",
+      "weight_g": 300,
+      "price_rub": null,
+      "search_keywords": ["черника", "зелёная линия", "300"],
+      "nutrition_per_100g": {
+        "protein_g": 0.42,
+        "fat_g": 0.5,
+        "carbs_g": 9.47,
+        "calories_kcal": 51
+      },
+      "category": "fruit",
+      "tags": ["frozen", "berries", "antioxidants", "low-calorie"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 10
+    },
+    {
+      "id": "turkey_breast_001",
+      "name": "Филе грудки индейки Пава-Пава премиум охлаждённое",
+      "weight_g": 500,
+      "price_rub": null,
+      "search_keywords": ["индейка", "пава-пава", "500"],
+      "nutrition_per_100g": {
+        "protein_g": 22.0,
+        "fat_g": 2.5,
+        "carbs_g": 0.0,
+        "calories_kcal": 111
+      },
+      "category": "protein",
+      "tags": ["lean", "poultry", "fresh", "high-protein"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "cream_cheese_001",
+      "name": "Сыр Natura Сливочный 45%",
+      "weight_g": 400,
+      "price_rub": null,
+      "search_keywords": ["natura", "сливочный", "400"],
+      "nutrition_per_100g": {
+        "protein_g": 6.5,
+        "fat_g": 35.0,
+        "carbs_g": 3.0,
+        "calories_kcal": 350
+      },
+      "category": "dairy",
+      "tags": ["high-fat", "cheese", "creamy"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 3
+    },
+    {
+      "id": "chicken_grilled_001",
+      "name": "Филе куриной грудки гриль с черным перцем и чесноком охлажденное Зелёная Линия",
+      "weight_g": 182,
+      "price_rub": null,
+      "search_keywords": ["курица", "гриль", "перец", "зелёная линия", "182"],
+      "nutrition_per_100g": {
+        "protein_g": 31.0,
+        "fat_g": 3.6,
+        "carbs_g": 0.0,
+        "calories_kcal": 165
+      },
+      "category": "protein",
+      "tags": ["lean", "poultry", "cooked", "high-protein", "ready-to-eat"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 10
+    },
+    {
+      "id": "egg_white_001",
+      "name": "Белок яичный пастеризованный Зелёная Линия",
+      "weight_g": 330,
+      "price_rub": null,
+      "search_keywords": ["белок", "яичный", "зелёная линия", "330"],
+      "nutrition_per_100g": {
+        "protein_g": 10.2,
+        "fat_g": 0.0,
+        "carbs_g": 1.04,
+        "calories_kcal": 48
+      },
+      "category": "protein",
+      "tags": ["lean", "fat-free", "liquid", "egg", "high-protein"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "rice_brown_001",
+      "name": "Рис бурый длиннозерный",
+      "weight_g": 1000,
+      "price_rub": null,
+      "search_keywords": ["рис", "бурый", "длиннозерный", "1000"],
+      "nutrition_per_100g": {
+        "protein_g": 7.5,
+        "fat_g": 2.0,
+        "carbs_g": 72.0,
+        "calories_kcal": 340
+      },
+      "category": "grain",
+      "tags": ["high-carb", "whole-grain", "fiber", "complex-carbs"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "rice_white_001",
+      "name": "Рис белый круглозерный",
+      "weight_g": 1000,
+      "price_rub": null,
+      "search_keywords": ["рис", "белый", "круглозерный", "1000"],
+      "nutrition_per_100g": {
+        "protein_g": 6.5,
+        "fat_g": 0.5,
+        "carbs_g": 78.0,
+        "calories_kcal": 340
+      },
+      "category": "grain",
+      "tags": ["high-carb", "refined", "quick-cook"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "oats_001",
+      "name": "Овсяные хлопья Геркулес",
+      "weight_g": 500,
+      "price_rub": null,
+      "search_keywords": ["овсяные", "хлопья", "геркулес", "500"],
+      "nutrition_per_100g": {
+        "protein_g": 12.0,
+        "fat_g": 6.0,
+        "carbs_g": 60.0,
+        "calories_kcal": 340
+      },
+      "category": "grain",
+      "tags": ["high-carb", "whole-grain", "fiber", "breakfast", "oats"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "pasta_001",
+      "name": "Макароны из твёрдых сортов пшеницы",
+      "weight_g": 500,
+      "price_rub": null,
+      "search_keywords": ["макароны", "твёрдые", "пшеница", "500"],
+      "nutrition_per_100g": {
+        "protein_g": 11.0,
+        "fat_g": 1.5,
+        "carbs_g": 70.0,
+        "calories_kcal": 340
+      },
+      "category": "grain",
+      "tags": ["high-carb", "pasta", "complex-carbs"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "beef_ground_001",
+      "name": "Фарш говяжий охлаждённый",
+      "weight_g": 500,
+      "price_rub": null,
+      "search_keywords": ["фарш", "говяжий", "охлаждённый", "500"],
+      "nutrition_per_100g": {
+        "protein_g": 19.0,
+        "fat_g": 15.0,
+        "carbs_g": 0.0,
+        "calories_kcal": 220
+      },
+      "category": "protein",
+      "tags": ["red-meat", "beef", "fresh", "high-protein", "high-fat"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "salmon_fillet_001",
+      "name": "Филе лосося охлаждённое",
+      "weight_g": 300,
+      "price_rub": null,
+      "search_keywords": ["лосось", "филе", "охлаждённое", "300"],
+      "nutrition_per_100g": {
+        "protein_g": 20.0,
+        "fat_g": 13.0,
+        "carbs_g": 0.0,
+        "calories_kcal": 208
+      },
+      "category": "protein",
+      "tags": ["fish", "omega-3", "fresh", "high-protein", "healthy-fats"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 3
+    },
+    {
+      "id": "greek_yogurt_001",
+      "name": "Йогурт греческий натуральный 2%",
+      "weight_g": 400,
+      "price_rub": null,
+      "search_keywords": ["йогурт", "греческий", "натуральный", "400"],
+      "nutrition_per_100g": {
+        "protein_g": 10.0,
+        "fat_g": 2.0,
+        "carbs_g": 5.0,
+        "calories_kcal": 73
+      },
+      "category": "dairy",
+      "tags": ["high-protein", "low-fat", "yogurt", "probiotic"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "cottage_cheese_001",
+      "name": "Творог обезжиренный 0%",
+      "weight_g": 400,
+      "price_rub": null,
+      "search_keywords": ["творог", "обезжиренный", "400"],
+      "nutrition_per_100g": {
+        "protein_g": 18.0,
+        "fat_g": 0.5,
+        "carbs_g": 3.0,
+        "calories_kcal": 85
+      },
+      "category": "dairy",
+      "tags": ["high-protein", "fat-free", "cottage-cheese", "casein"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "banana_001",
+      "name": "Бананы",
+      "weight_g": 1000,
+      "price_rub": null,
+      "search_keywords": ["бананы", "1000"],
+      "nutrition_per_100g": {
+        "protein_g": 1.1,
+        "fat_g": 0.3,
+        "carbs_g": 23.0,
+        "calories_kcal": 96
+      },
+      "category": "fruit",
+      "tags": ["high-carb", "fruit", "potassium", "quick-energy"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 3
+    },
+    {
+      "id": "sweet_potato_001",
+      "name": "Батат сладкий картофель",
+      "weight_g": 1000,
+      "price_rub": null,
+      "search_keywords": ["батат", "сладкий", "картофель", "1000"],
+      "nutrition_per_100g": {
+        "protein_g": 1.6,
+        "fat_g": 0.1,
+        "carbs_g": 20.0,
+        "calories_kcal": 86
+      },
+      "category": "vegetable",
+      "tags": ["high-carb", "complex-carbs", "fiber", "vitamin-a"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 3
+    },
+    {
+      "id": "broccoli_frozen_001",
+      "name": "Брокколи замороженная",
+      "weight_g": 400,
+      "price_rub": null,
+      "search_keywords": ["брокколи", "замороженная", "400"],
+      "nutrition_per_100g": {
+        "protein_g": 3.0,
+        "fat_g": 0.4,
+        "carbs_g": 4.0,
+        "calories_kcal": 28
+      },
+      "category": "vegetable",
+      "tags": ["low-calorie", "frozen", "fiber", "vitamins", "cruciferous"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "olive_oil_001",
+      "name": "Масло оливковое Extra Virgin",
+      "weight_g": 500,
+      "price_rub": null,
+      "search_keywords": ["масло", "оливковое", "extra virgin", "500"],
+      "nutrition_per_100g": {
+        "protein_g": 0.0,
+        "fat_g": 100.0,
+        "carbs_g": 0.0,
+        "calories_kcal": 884
+      },
+      "category": "fat",
+      "tags": ["pure-fat", "healthy-fats", "oil", "monounsaturated"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 2
+    },
+    {
+      "id": "almonds_001",
+      "name": "Миндаль сырой",
+      "weight_g": 200,
+      "price_rub": null,
+      "search_keywords": ["миндаль", "сырой", "200"],
+      "nutrition_per_100g": {
+        "protein_g": 21.0,
+        "fat_g": 50.0,
+        "carbs_g": 9.0,
+        "calories_kcal": 575
+      },
+      "category": "nuts",
+      "tags": ["high-fat", "high-protein", "nuts", "healthy-fats", "vitamin-e"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "walnuts_001",
+      "name": "Грецкий орех",
+      "weight_g": 200,
+      "price_rub": null,
+      "search_keywords": ["грецкий", "орех", "200"],
+      "nutrition_per_100g": {
+        "protein_g": 15.0,
+        "fat_g": 65.0,
+        "carbs_g": 7.0,
+        "calories_kcal": 654
+      },
+      "category": "nuts",
+      "tags": ["high-fat", "nuts", "omega-3", "healthy-fats"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "protein_powder_001",
+      "name": "Протеин сывороточный концентрат",
+      "weight_g": 1000,
+      "price_rub": null,
+      "search_keywords": ["протеин", "сывороточный", "концентрат", "1000"],
+      "nutrition_per_100g": {
+        "protein_g": 75.0,
+        "fat_g": 5.0,
+        "carbs_g": 10.0,
+        "calories_kcal": 390
+      },
+      "category": "supplement",
+      "tags": ["high-protein", "whey", "protein-powder", "supplement"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 2
+    },
+    {
+      "id": "milk_001",
+      "name": "Молоко 2.5%",
+      "weight_g": 1000,
+      "price_rub": null,
+      "search_keywords": ["молоко", "2.5", "1000"],
+      "nutrition_per_100g": {
+        "protein_g": 3.2,
+        "fat_g": 2.5,
+        "carbs_g": 4.7,
+        "calories_kcal": 52
+      },
+      "category": "dairy",
+      "tags": ["balanced", "milk", "calcium", "liquid"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 3
+    },
+    {
+      "id": "avocado_001",
+      "name": "Авокадо",
+      "weight_g": 500,
+      "price_rub": null,
+      "search_keywords": ["авокадо", "500"],
+      "nutrition_per_100g": {
+        "protein_g": 2.0,
+        "fat_g": 15.0,
+        "carbs_g": 2.0,
+        "calories_kcal": 160
+      },
+      "category": "fruit",
+      "tags": ["high-fat", "healthy-fats", "fiber", "monounsaturated"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "buckwheat_001",
+      "name": "Гречка ядрица",
+      "weight_g": 1000,
+      "price_rub": null,
+      "search_keywords": ["гречка", "ядрица", "1000"],
+      "nutrition_per_100g": {
+        "protein_g": 13.0,
+        "fat_g": 3.0,
+        "carbs_g": 62.0,
+        "calories_kcal": 340
+      },
+      "category": "grain",
+      "tags": ["high-carb", "whole-grain", "fiber", "gluten-free", "protein"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "chicken_eggs_001",
+      "name": "Яйца куриные С1",
+      "weight_g": 600,
+      "price_rub": null,
+      "search_keywords": ["яйца", "куриные", "с1", "600"],
+      "nutrition_per_100g": {
+        "protein_g": 13.0,
+        "fat_g": 11.0,
+        "carbs_g": 1.0,
+        "calories_kcal": 155
+      },
+      "category": "protein",
+      "tags": ["balanced", "eggs", "complete-protein", "vitamins"],
+      "perishable": true,
+      "min_quantity": 1,
+      "max_quantity": 5
+    },
+    {
+      "id": "peanut_butter_001",
+      "name": "Арахисовая паста натуральная",
+      "weight_g": 340,
+      "price_rub": null,
+      "search_keywords": ["арахисовая", "паста", "натуральная", "340"],
+      "nutrition_per_100g": {
+        "protein_g": 25.0,
+        "fat_g": 50.0,
+        "carbs_g": 10.0,
+        "calories_kcal": 588
+      },
+      "category": "nuts",
+      "tags": ["high-fat", "high-protein", "peanut", "spread"],
+      "perishable": false,
+      "min_quantity": 1,
+      "max_quantity": 3
+    }
+  ],
+  "categories": {
+    "protein": {
+      "description": "High protein foods: meat, fish, eggs, protein powder",
+      "macro_profile": "high_protein"
+    },
+    "dairy": {
+      "description": "Dairy products: milk, cheese, yogurt, cottage cheese",
+      "macro_profile": "balanced"
+    },
+    "grain": {
+      "description": "Grains and cereals: rice, oats, pasta, buckwheat",
+      "macro_profile": "high_carb"
+    },
+    "fruit": {
+      "description": "Fruits: berries, bananas, avocado",
+      "macro_profile": "high_carb"
+    },
+    "vegetable": {
+      "description": "Vegetables: broccoli, sweet potato",
+      "macro_profile": "low_calorie"
+    },
+    "nuts": {
+      "description": "Nuts and nut products: almonds, walnuts, peanut butter",
+      "macro_profile": "high_fat"
+    },
+    "fat": {
+      "description": "Pure fats: oils",
+      "macro_profile": "high_fat"
+    },
+    "supplement": {
+      "description": "Nutritional supplements: protein powder",
+      "macro_profile": "high_protein"
+    }
+  },
+  "macro_profiles": {
+    "high_protein": {
+      "description": "Foods with >20g protein per 100g",
+      "target_users": ["muscle_gain", "athlete", "high_protein_diet"]
+    },
+    "high_carb": {
+      "description": "Foods with >50g carbs per 100g",
+      "target_users": ["energy", "bulking", "endurance_athlete"]
+    },
+    "high_fat": {
+      "description": "Foods with >30g fat per 100g",
+      "target_users": ["keto", "healthy_fats", "weight_gain"]
+    },
+    "balanced": {
+      "description": "Foods with balanced macros",
+      "target_users": ["maintenance", "general_health"]
+    },
+    "low_calorie": {
+      "description": "Foods with <50 kcal per 100g",
+      "target_users": ["weight_loss", "volume_eating", "cutting"]
+    }
+  }
+}
