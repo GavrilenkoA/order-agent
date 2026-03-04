@@ -1,3 +1,7 @@
 /venv
 .claude
 /user_data
+
+__pycache__/
+CLAUDE.md
+*.pyc

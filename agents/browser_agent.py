@@ -23,6 +23,7 @@ from .actions import (
     get_element_count,
 )
 from .cart_manager import CartManager, CartAction, CartActionType, CartItem
+from .stores import StoreConfig, get_store, PEREKRESTOK
 
 
 @dataclass
@@ -56,7 +57,7 @@ class BrowserAgent:
 
     def __init__(
         self,
-        base_url: str = "https://www.perekrestok.ru",
+        store: StoreConfig | str = "perekrestok",
         user_data_dir: str = "./user_data",
         headless: bool = False,
     ):
@@ -64,26 +65,23 @@ class BrowserAgent:
         Initialize browser agent
 
         Args:
-            base_url: Base URL of the website
+            store: StoreConfig instance or store name (perekrestok, dixy, 5ka)
             user_data_dir: Directory for browser user data (persistent context)
             headless: Whether to run browser in headless mode
         """
-        self.base_url = base_url
+        # Resolve store config
+        if isinstance(store, str):
+            self.store = get_store(store)
+        else:
+            self.store = store
+
+        self.base_url = self.store.base_url
         self.user_data_dir = Path(user_data_dir)
         self.headless = headless
 
         self.playwright = None
         self.context: Optional[BrowserContext] = None
         self.page: Optional[Page] = None
-
-        # Search selectors (try in order)
-        self.product_selectors = [
-            ".product-card a",
-            "a[href*='/product/']",
-            "[data-testid*='product']",
-            "article a",
-            "[class*='product'] a",
-        ]
 
     def __enter__(self):
         """Context manager entry"""
@@ -166,15 +164,19 @@ class BrowserAgent:
             # Fill search input
             success = fill_input(
                 self.page,
-                "input[placeholder*='Поиск']",
+                self.store.search_input,
                 query,
                 clear_first=True,
-                press_enter=True,
+                press_enter=self.store.search_submit is None,
             )
 
             if not success:
                 print("❌ Search input not found")
                 return SearchResult(query=query, found=False, products=[])
+
+            # Click search button if needed
+            if self.store.search_submit:
+                self.page.click(self.store.search_submit)
 
             # Wait for results
             wait_for_network_idle(self.page, timeout=10000, delay=3000)
@@ -184,7 +186,7 @@ class BrowserAgent:
             # Find product cards
             products_locator = find_elements_by_multiple_selectors(
                 self.page,
-                self.product_selectors,
+                self.store.product_selectors,
             )
 
             if products_locator is None:
@@ -270,13 +272,35 @@ class BrowserAgent:
             True if successful
         """
         try:
-            # Simple approach: find all "add to cart" buttons and click the first one
-            add_buttons = self.page.locator('button[aria-label*="корзин"], button:has-text("В корзину")')
-            
+            # Try to find add button near the product card
+            # Get parent container of the product link
+            try:
+                parent = product_card.locator.locator('..')  # Go up to parent
+                add_button = parent.locator(self.store.add_to_cart_button).first
+                if add_button.count() > 0:
+                    add_button.wait_for(timeout=3000, state='visible')
+                    add_button.click()
+                    print("🛒 Product added to cart (from card)")
+                    time.sleep(1)
+                    if quantity > 1:
+                        self._set_quantity(quantity)
+                    return True
+            except:
+                pass
+
+            # Fallback: find all "add to cart" buttons and use index matching
+            add_buttons = self.page.locator(self.store.add_to_cart_button)
+
             if add_buttons.count() > 0:
-                add_buttons.first.wait_for(timeout=5000, state='visible')
-                add_buttons.first.click()
-                print("🛒 Product added to cart")
+                # Try to use the same index as the product card
+                button_index = min(product_card.index, add_buttons.count() - 1)
+                target_button = add_buttons.nth(button_index)
+
+                target_button.wait_for(timeout=5000, state='visible')
+                target_button.scroll_into_view_if_needed()
+                time.sleep(0.3)
+                target_button.click()
+                print(f"🛒 Product added to cart (button {button_index})")
                 time.sleep(1)
 
                 # Set quantity if > 1
@@ -308,12 +332,30 @@ class BrowserAgent:
             True if successful
         """
         try:
-            # Click product to go to detail page
-            product_card.locator.click()
-            time.sleep(1)
+            # Scroll product into view to avoid overlays
+            try:
+                product_card.locator.scroll_into_view_if_needed(timeout=3000)
+                time.sleep(0.5)
+            except:
+                pass
+
+            # Click product to go to detail page - use force if needed
+            try:
+                product_card.locator.click(timeout=5000)
+            except Exception as e:
+                # If regular click fails, try force click to bypass overlays
+                print(f"  Regular click failed, trying force click...")
+                try:
+                    product_card.locator.click(force=True, timeout=5000)
+                except:
+                    # Last resort: use JavaScript click
+                    print(f"  Force click failed, trying JavaScript click...")
+                    self.page.evaluate("(element) => element.click()", product_card.locator.element_handle())
+
+            time.sleep(2)
 
             # Find and click "Add to cart" button
-            add_button = self.page.locator('button[aria-label="В корзину"]')
+            add_button = self.page.locator(self.store.add_to_cart_button_detail).first
             add_button.wait_for(timeout=5000, state='visible')
             add_button.click()
 
@@ -346,7 +388,7 @@ class BrowserAgent:
         print(f"➕ Setting quantity to {quantity}...")
 
         try:
-            plus_button = self.page.locator('button[aria-label="Увеличить количество"]').first
+            plus_button = self.page.locator(self.store.quantity_plus).first
             plus_button.wait_for(timeout=5000, state='visible')
 
             for i in range(quantity - 1):
@@ -422,7 +464,7 @@ class BrowserAgent:
         """
         try:
             # Look for cart count badge
-            count_element = self.page.locator('[class*="cart"][class*="count"], [class*="badge"]')
+            count_element = self.page.locator(self.store.cart_count)
             count_text = count_element.first.inner_text(timeout=2000)
 
             # Extract number

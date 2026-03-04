@@ -5,6 +5,7 @@ This module provides:
 - BrowserAgent: High-level browser automation
 - CartManager: Cart state tracking and synchronization
 - Action primitives: Low-level browser operations
+- Store configurations: Perekrestok support
 """
 
 from .browser_agent import BrowserAgent
@@ -19,8 +20,14 @@ from .actions import (
     hover_element,
     normalize_text,
 )
+from .stores import (
+    StoreConfig,
+    STORES,
+    PEREKRESTOK,
+    get_store,
+)
 
-__version__ = "3.0.0"
+__version__ = "4.0.0"
 __all__ = [
     # Browser agent
     "BrowserAgent",
@@ -39,4 +46,9 @@ __all__ = [
     "scroll_to_element",
     "hover_element",
     "normalize_text",
+    # Store configs
+    "StoreConfig",
+    "STORES",
+    "PEREKRESTOK",
+    "get_store",
 ]

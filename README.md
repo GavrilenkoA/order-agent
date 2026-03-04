@@ -457,3 +457,7 @@ Questions about the architecture? Review the documentation:
 
 **Status:** 3 out of 5 phases complete (60% done)
 **Next:** Phase 4 - Execution Refinement & Recovery Strategies
+
+
+#### collect.py
+Не все из списка есть, но отмечает будто добавил 
